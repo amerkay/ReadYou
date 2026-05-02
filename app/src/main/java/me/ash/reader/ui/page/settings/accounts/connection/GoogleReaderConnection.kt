@@ -16,6 +16,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import me.ash.reader.R
 import me.ash.reader.domain.model.account.Account
 import me.ash.reader.domain.model.account.security.GoogleReaderSecurityKey
+import me.ash.reader.ui.component.base.HeadersSettingItem
 import me.ash.reader.ui.component.base.TextFieldDialog
 import me.ash.reader.ui.ext.mask
 import me.ash.reader.ui.page.settings.SettingItem
@@ -74,6 +75,10 @@ fun LazyItemScope.GoogleReaderConnection(
             )
         },
     ) {}
+    HeadersSettingItem(value = securityKey.customHeaders) { headers ->
+        securityKey.customHeaders = headers
+        save(account, viewModel, securityKey)
+    }
 
     TextFieldDialog(
         visible = serverUrlDialogVisible,

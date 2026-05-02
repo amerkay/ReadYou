@@ -3,11 +3,16 @@ package me.ash.reader.infrastructure.rss.provider
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import me.ash.reader.infrastructure.di.CustomHeadersInterceptor
 import me.ash.reader.infrastructure.di.UserAgentInterceptor
 import me.ash.reader.infrastructure.di.cachingHttpClient
 import okhttp3.OkHttpClient
 
-abstract class ProviderAPI(context: Context, clientCertificateAlias: String?) {
+abstract class ProviderAPI(
+    context: Context,
+    clientCertificateAlias: String?,
+    customHeaders: Map<String, String>? = null,
+) {
 
     protected val client: OkHttpClient = cachingHttpClient(
         context = context,
@@ -15,6 +20,11 @@ abstract class ProviderAPI(context: Context, clientCertificateAlias: String?) {
     )
         .newBuilder()
         .addNetworkInterceptor(UserAgentInterceptor)
+        .apply {
+            if (!customHeaders.isNullOrEmpty()) {
+                addNetworkInterceptor(CustomHeadersInterceptor(customHeaders))
+            }
+        }
         .build()
 
     protected val gson: Gson = GsonBuilder().create()

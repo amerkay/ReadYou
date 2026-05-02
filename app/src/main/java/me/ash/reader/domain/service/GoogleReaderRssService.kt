@@ -106,6 +106,7 @@ constructor(
                 httpUsername = null,
                 httpPassword = null,
                 clientCertificateAlias = clientCertificateAlias,
+                customHeaders = customHeaders,
                 syncLogger = syncLogger,
             )
         }

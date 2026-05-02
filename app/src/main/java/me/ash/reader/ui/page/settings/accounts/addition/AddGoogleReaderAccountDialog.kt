@@ -59,6 +59,9 @@ fun AddGoogleReaderAccountDialog(
     var googleReaderUsername by rememberSaveable { mutableStateOf("") }
     var googleReaderPassword by rememberSaveable { mutableStateOf("") }
     var googleReaderClientCertificateAlias by rememberSaveable { mutableStateOf("") }
+    var googleReaderCustomHeaders by rememberSaveable(stateSaver = HeadersMapSaver) {
+        mutableStateOf(emptyMap<String, String>())
+    }
 
     RYDialog(
         modifier = Modifier.padding(horizontal = 44.dp),
@@ -131,6 +134,13 @@ fun AddGoogleReaderAccountDialog(
                     googleReaderClientCertificateAlias = it
                 }
                 Spacer(modifier = Modifier.height(10.dp))
+                HeadersSelector(
+                    value = googleReaderCustomHeaders,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    googleReaderCustomHeaders = it
+                }
+                Spacer(modifier = Modifier.height(10.dp))
             }
         },
         confirmButton = {
@@ -158,6 +168,8 @@ fun AddGoogleReaderAccountDialog(
                                             googleReaderClientCertificateAlias.takeIf {
                                                 it.isNotEmpty()
                                             },
+                                        customHeaders =
+                                            googleReaderCustomHeaders.takeIf { it.isNotEmpty() },
                                     )
                                     .toString(),
                         )

@@ -39,7 +39,8 @@ private constructor(
     private val httpPassword: String? = null,
     private val syncLogger: SyncLogger,
     clientCertificateAlias: String? = null,
-) : ProviderAPI(context, clientCertificateAlias) {
+    customHeaders: Map<String, String>? = null,
+) : ProviderAPI(context, clientCertificateAlias, customHeaders) {
 
     sealed class Stream(val tag: String) {
         data object AllItems : Stream("user/-/state/com.google/reading-list")
@@ -538,10 +539,11 @@ private constructor(
             httpUsername: String? = null,
             httpPassword: String? = null,
             clientCertificateAlias: String? = null,
+            customHeaders: Map<String, String>? = null,
             syncLogger: SyncLogger,
         ): GoogleReaderAPI =
             instances.getOrPut(
-                "$serverUrl$username$password$httpUsername$httpPassword$clientCertificateAlias"
+                "$serverUrl$username$password$httpUsername$httpPassword$clientCertificateAlias${customHeaders?.hashCode()}"
             ) {
                 GoogleReaderAPI(
                     context,
@@ -552,6 +554,7 @@ private constructor(
                     httpPassword,
                     syncLogger,
                     clientCertificateAlias,
+                    customHeaders,
                 )
             }
 

@@ -66,6 +66,9 @@ fun AddFreshRSSAccountDialog(
     var freshRSSUsername by rememberSaveable { mutableStateOf("") }
     var freshRSSPassword by rememberSaveable { mutableStateOf("") }
     var freshRSSClientCertificateAlias by rememberSaveable { mutableStateOf("") }
+    var freshRSSCustomHeaders by rememberSaveable(stateSaver = HeadersMapSaver) {
+        mutableStateOf(emptyMap<String, String>())
+    }
 
     RYDialog(
         modifier = Modifier.padding(horizontal = 44.dp),
@@ -143,6 +146,13 @@ fun AddFreshRSSAccountDialog(
                     freshRSSClientCertificateAlias = it
                 }
                 Spacer(modifier = Modifier.height(10.dp))
+                HeadersSelector(
+                    value = freshRSSCustomHeaders,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    freshRSSCustomHeaders = it
+                }
+                Spacer(modifier = Modifier.height(10.dp))
             }
         },
         confirmButton = {
@@ -165,6 +175,7 @@ fun AddFreshRSSAccountDialog(
                                 username = freshRSSUsername,
                                 password = freshRSSPassword,
                                 clientCertificateAlias = freshRSSClientCertificateAlias,
+                                customHeaders = freshRSSCustomHeaders.takeIf { it.isNotEmpty() },
                             ).toString(),
                         )
                     ) { account, exception ->
